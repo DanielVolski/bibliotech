@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Filters\BaseQueryFilter;
 use App\Http\Requests\Books\BookFormRequest;
-use App\Http\Requests\GetBookFormRequest;
+use App\Http\Requests\Books\GetBookFormRequest;
 use App\Http\Requests\Books\NewBookCopiesFormRequest;
 use App\Models\Book;
 use Illuminate\Http\JsonResponse;

@@ -5,7 +5,11 @@ namespace App\Http\Filters;
 use Illuminate\Database\Eloquent\Builder;
 
 class BaseQueryFilter {
-    protected array $functionMapping = [];
+    protected array $functionMapping = [
+        'perPage' => 'perPage',
+        'offset' => 'offset',
+        'orderBy' => 'orderBy'
+    ];
 
     public function __construct(
         protected Builder $query,

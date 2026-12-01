@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Books;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -12,7 +12,7 @@ class GetBookFormRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,9 @@ class GetBookFormRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'perPage' => ['sometimes', 'integer'],
+            'offset' => ['sometimes', 'integer'],
+            'orderBy' => ['sometimes', 'string']
         ];
     }
 }
