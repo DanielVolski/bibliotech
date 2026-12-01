@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\LoanController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 
@@ -26,4 +27,10 @@ Route::controller(BookController::class)
         Route::post('/books', 'create');
         Route::patch('/books/{id}', 'update');
         Route::delete('/books/{id}', 'delete');
+        Route::post('/books/new-copies/{id}', 'newCopies');
+    });
+
+Route::controller(LoanController::class)
+    ->group(function () {
+        Route::post('/loan', 'loan');
     });

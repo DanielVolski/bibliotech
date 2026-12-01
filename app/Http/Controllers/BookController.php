@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Filters\BaseQueryFilter;
-use App\Http\Requests\BookFormRequest;
+use App\Http\Requests\Books\BookFormRequest;
 use App\Http\Requests\GetBookFormRequest;
+use App\Http\Requests\Books\NewBookCopiesFormRequest;
 use App\Models\Book;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -55,5 +56,17 @@ class BookController extends Controller
         }
 
         return response("", 204);
+    }
+
+    public function newCopies(NewBookCopiesFormRequest $request, int $id): JsonResponse {
+        $book = Book::find($id);
+
+        if (! $book) {
+            return response()->json(['message' => "Book $id was not found"], Response::HTTP_NOT_FOUND);
+        }
+            
+        $book->increment("available_quantity", $request->quantity);
+
+        return response()->json('', Response::HTTP_NO_CONTENT);
     }
 }

@@ -14,7 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->preventRequestForgery(except: [
             'users',
-            'users/*'
+            'users/*',
+            'books',
+            'books/*',
+            'loan'
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
