@@ -2,18 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Filters\BaseQueryFilter;
 use App\Http\Requests\BookFormRequest;
+use App\Http\Requests\GetBookFormRequest;
 use App\Models\Book;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-class BookContorller extends Controller
+class BookController extends Controller
 {
-    public function getAll(): JsonResponse {
-        $books = Book::all();
+    public function getAll(GetBookFormRequest $request): JsonResponse {
+        $filters = $request->validated();
 
-        return response()->json($books);
+        $bookQueryFilter = new BaseQueryFilter(Book::query(), 20);
+
+        $books = $bookQueryFilter->apply($filters)->get();
+
+        return response()->json($books, Response::HTTP_OK);
     }
 
     public function get(int $id): JsonResponse {

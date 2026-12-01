@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Filters\UserQueryFilter;
+use App\Http\Filters\BaseQueryFilter;
 use App\Http\Requests\GetUserFormRequest;
 use App\Http\Requests\UserFormRequest;
 use Illuminate\Http\JsonResponse;
@@ -14,7 +14,7 @@ class UserController extends Controller
     public function getAll(GetUserFormRequest $request): JsonResponse {
         $filters = $request->validated();
 
-        $userQueryFilter = new UserQueryFilter();
+        $userQueryFilter = new BaseQueryFilter(User::query(), 20);
 
         $users = $userQueryFilter->apply($filters)->get();
 

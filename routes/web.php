@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 
@@ -16,4 +17,13 @@ Route::controller(UserController::class)
         Route::post('/users', 'create');
         Route::patch('/users/{id}', 'update');
         Route::delete('/users/{id}', 'delete');
+    });
+
+Route::controller(BookController::class)
+    ->group(function () {
+        Route::get('/books', 'getAll');
+        Route::get('/books/{id}', 'get');
+        Route::post('/books', 'create');
+        Route::patch('/books/{id}', 'update');
+        Route::delete('/books/{id}', 'delete');
     });

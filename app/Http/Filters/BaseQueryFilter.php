@@ -4,11 +4,12 @@ namespace App\Http\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
 
-abstract class AbstractQueryFilter {
+class BaseQueryFilter {
     protected array $functionMapping = [];
 
     public function __construct(
-        protected Builder $query
+        protected Builder $query,
+        protected int     $maxPerPage = 100
     ) {}
 
     public function apply(array $filters): Builder {
@@ -20,5 +21,17 @@ abstract class AbstractQueryFilter {
         }
 
         return $this->query;
+    }
+
+    protected function perPage(int $perPage) {
+        $this->query->limit(min($perPage, $this->maxPerPage));
+    }
+
+    protected function offset(int $offset) {
+        $this->query->offset($offset);
+    }
+
+    protected function orderBy(string $orderBy) {
+        $this->query->orderBy($orderBy);
     }
 }
