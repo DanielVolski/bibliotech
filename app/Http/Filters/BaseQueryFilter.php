@@ -13,10 +13,15 @@ class BaseQueryFilter {
 
     public function __construct(
         protected Builder $query,
-        protected int     $maxPerPage = 100
+        protected int     $maxPerPage = 100,
+        protected bool    $applyPerPageAnyways = true,
     ) {}
 
     public function apply(array $filters): Builder {
+        if ($this->applyPerPageAnyways && ! array_key_exists('perPage', $filters)) {
+            $filters = array_merge($filters, ['perPage' => $this->maxPerPage]);
+        }
+
         foreach ($filters as $filterName => $filterValue) {
             if (isset($this->functionMapping[$filterName])) {
                 $funcName = $this->functionMapping[$filterName];

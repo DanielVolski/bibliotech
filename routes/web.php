@@ -32,6 +32,8 @@ Route::controller(BookController::class)
 
 Route::controller(LoanController::class)
     ->group(function () {
-        Route::post('/loan/check-in', 'checkIn');
-        Route::post('/loan/check-out', 'checkOut');
+        Route::post('/loans/check-in', 'checkIn');
+        Route::post('/loans/check-out', 'checkOut');
+        Route::get('/loans/{id}', 'get');
+        Route::get('/loans', 'getAll');
     });
