@@ -2,38 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use App\Exceptions\AlreadyHasACopy;
-use App\Exceptions\NoCopiesAvailable;
 use App\Http\Requests\Loans\LoanFormRequest;
-use App\Models\Book;
-use App\Models\Loan;
+use App\Services\LoanService;
+use Illuminate\Http\JsonResponse;
 
 class LoanController extends Controller
 {
-    public function loan(LoanFormRequest $request) {
-        if (! $this->isACopyAvailable($request->book_id)) {
-            throw new NoCopiesAvailable();
-        }
+    public function __construct(
+        private LoanService $loanService
+    ) {}
 
-        if ($this->alreadyHasACopy($request->user_id, $request->book_id)) {
-            throw new AlreadyHasACopy($request->user_id, $request->book_id);
-        }
+    public function checkOut(LoanFormRequest $request): JsonResponse {
+        $loan = $this->loanService->checkOut(
+            $request->user_id,
+            $request->book_id
+        );
+
+        return response()->json($loan);
     }
 
-    private function isACopyAvailable(int $bookId) {
-        $query = Book::query();
+    public function checkIn(LoanFormRequest $request) {
+        $loan = $this->loanService->checkIn(
+            $request->user_id,
+            $request->book_id
+        );
 
-        return $query->where('id', '=', $bookId)
-            ->where('available_quantity', '>=', 1)
-            ->exists();
-    }
-
-    private function alreadyHasACopy(int $userId, int $bookId) {
-        $query = Loan::query();
-
-        return $query->where('user_id', '=', $userId)
-            ->where('book_id', '=', $bookId)
-            ->whereNull('return_date')
-            ->exists();
+        return response()->json($loan);
     }
 }

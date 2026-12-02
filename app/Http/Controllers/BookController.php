@@ -65,7 +65,7 @@ class BookController extends Controller
             return response()->json(['message' => "Book $id was not found"], Response::HTTP_NOT_FOUND);
         }
             
-        $book->increment("available_quantity", $request->quantity);
+        $book->increment("total_quantity", $request->quantity);
 
         return response()->json('', Response::HTTP_NO_CONTENT);
     }

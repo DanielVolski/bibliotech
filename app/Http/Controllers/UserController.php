@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Filters\BaseQueryFilter;
-use App\Http\Requests\GetUserFormRequest;
-use App\Http\Requests\UserFormRequest;
+use App\Http\Requests\Users\GetUserFormRequest;
+use App\Http\Requests\Users\UserFormRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use App\Models\User;

@@ -17,7 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'users/*',
             'books',
             'books/*',
-            'loan'
+            'loan',
+            'loan/*'
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
