@@ -8,6 +8,8 @@ use App\Http\Requests\Users\UserFormRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -63,5 +65,31 @@ class UserController extends Controller
         }
 
         return response("", Response::HTTP_NO_CONTENT);
+    }
+
+    public function login(Request $request): JsonResponse {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string']
+        ]);
+
+        $user = User::where('email', '=', $credentials['email'])->first();
+
+        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+            return response()->json(['message' => 'Unauthorized'], Response::HTTP_UNAUTHORIZED);
+        }
+
+        $token = $user->createToken('api-token')->plainTextToken;
+
+        return response()->json([
+            'token' => $token,
+            'user' => $user
+        ]);
+    }
+
+    public function logout(Request $request): Response {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->noContent();
     }
 }

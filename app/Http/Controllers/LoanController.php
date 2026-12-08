@@ -36,8 +36,11 @@ class LoanController extends Controller
         
     public function getAll(GetLoanFormRequest $request): JsonResponse {
         $filters = $request->validated();
+        $queryBuilder = $request->user()->role === 'admin'
+            ? Loan::query()
+            : $request->user()->loans()->getQuery();
     
-        $loanQueryFilter = new BaseQueryFilter(Loan::query(), 20);
+        $loanQueryFilter = new BaseQueryFilter($queryBuilder, 20);
     
         $loans = $loanQueryFilter->apply($filters)->get();
     
